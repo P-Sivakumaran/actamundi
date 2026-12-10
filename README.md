@@ -1,135 +1,61 @@
-# ActaMundi - Decentralized News Platform with Truth Verification
+<p align="center"><img src="docs/images/home.png" alt="The ActaMundi front page, empty before anyone has published, with Politics, Culture and Ideas sections and a wallet Connect button" width="820"></p>
 
-ActaMundi is a decentralized news platform that combines traditional journalism with blockchain technology to ensure content authenticity and combat misinformation. The platform features a sophisticated truth verification system that leverages smart contracts and community-driven verification.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f7a73?style=flat-square&labelColor=1a1814" alt="License: MIT"></a>
+  <a href="https://github.com/P-Sivakumaran/actamundi/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/P-Sivakumaran/actamundi/ci.yml?branch=main&style=flat-square&labelColor=1a1814&color=1f7a73&label=ci" alt="CI"></a>
+  <img src="https://img.shields.io/badge/built_with-Next.js_%C2%B7_libp2p_%C2%B7_Solidity-1f7a73?style=flat-square&labelColor=1a1814" alt="Built with Next.js, libp2p and Solidity">
+  <a href="docs/DEVELOPMENT_PLAN.md"><img src="https://img.shields.io/badge/plan-read-1f7a73?style=flat-square&labelColor=1a1814" alt="Development plan"></a>
+</p>
 
-## Features
+A news site with no publisher in the middle. Writers sign each article with their wallet, readers' browsers share it peer to peer, and claims in it can be checked on chain.
 
-### Truth Verification System
-- **Smart Contract-Based Verification**
-  - Claim submission and verification
-  - Evidence-based verification process
-  - Falsehood detection and scoring
-  - Stake-based verification system
-  - Reputation-based verifier system
+> [!WARNING]
+> Not ready for real use. Articles don't yet load in a browser other than the one that published them, and the claim-checking contract still settles votes wrongly. [The development plan](docs/DEVELOPMENT_PLAN.md) tracks both.
 
-- **Lie Detection & Falsehood Verification**
-  - Evidence submission and verification
-  - Falsehood scoring system (0-100)
-  - Category-based verification thresholds
-  - Source reliability tracking
-  - Expertise-based verification
+## What it does
 
-- **Anti-Abuse Measures**
-  - Stake requirements for verification
-  - Cooldown periods between actions
-  - Reputation penalties for incorrect verifications
-  - Source blacklisting system
-  - Category-specific thresholds
+- Publishes articles signed by the writer's wallet. Each one is stored by its content hash, so a changed copy is refused.
+- Shares articles, comments, follows and profiles between browsers over libp2p. Every entry is signed by the person who wrote it, and only they can change it.
+- Lets a moderation board, named in the config, act on content. Each action is signed by a board member.
+- Lets readers pay writers by the second through the `WriterSubscriptions` contract, and stop or top up at any time.
+- Lets anyone submit a claim with evidence and a stake to the `TruthVerification` contract, for verifiers to score.
+- Cleans every article's HTML before it's shown.
 
-### Content Management
-- Rich text editor for article creation
-- Article categorization and tagging
-- Draft and publishing workflow
-- Content versioning
-- SEO optimization
+## Try it
 
-### Blockchain Integration
-- Multi-chain support (Ethereum, Polygon, Arbitrum, Optimism, Base)
-- Real-time network status monitoring
-- Wallet connection and management
-- Transaction tracking and confirmation
-- Event listening and updates
+You need Node.js 20 or later.
 
-## Technical Stack
-
-### Frontend
-- Next.js 14 with App Router
-- TypeScript
-- Tailwind CSS
-- Shadcn UI Components
-- React Hook Form
-- Zod Validation
-- TipTap Rich Text Editor
-
-### Backend
-- MongoDB for content storage
-- Smart Contracts for truth verification
-- Web3.js for blockchain interaction
-- Next.js API Routes
-
-### Smart Contracts
-- Solidity
-- OpenZeppelin Contracts
-- Hardhat Development Environment
-- Ethers.js
-
-## Getting Started
-
-1. Clone the repository:
-```bash
+```sh
 git clone https://github.com/P-Sivakumaran/actamundi.git
 cd actamundi
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Set up environment variables:
-```bash
 cp .env.example .env.local
-```
-Edit `.env.local` with your configuration:
-```
-MONGODB_URI=your_mongodb_uri
-NEXT_PUBLIC_ALCHEMY_API_KEY=your_alchemy_api_key
-NEXT_PUBLIC_CONTRACT_ADDRESS=your_contract_address
-```
-
-4. Run the development server:
-```bash
 npm run dev
 ```
 
-5. Deploy smart contracts:
-```bash
-npx hardhat run scripts/deploy.ts --network <network>
+Open http://localhost:3000. Connect a wallet to publish. The admin setup page needs MongoDB and a `SETUP_TOKEN`.
+
+The contracts build and test on their own:
+
+```sh
+npm run contracts:compile
+npm run contracts:test
 ```
 
-## Smart Contract Features
+[contracts/README.md](contracts/README.md) covers deploying them.
 
-### TruthVerification Contract
-- Claim submission and verification
-- Evidence management
-- Falsehood detection
-- Stake management
-- Source reliability tracking
-- Category-based thresholds
+## Documentation
 
-### Security Features
-- ReentrancyGuard for transaction safety
-- Pausable functionality for emergency stops
-- Ownable access control
-- Stake-based verification
-- Cooldown periods
-- Reputation system
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+| Page | Read it to |
+|---|---|
+| [Development plan](docs/DEVELOPMENT_PLAN.md) | see what's done, what's open, and in what order |
+| [Contracts](contracts/README.md) | build, test and deploy the contracts |
+| [Moderation](lib/p2p/MODERATION.md) | understand how the board acts on content |
+| [Social](lib/p2p/SOCIAL.md) | understand follows, comments and profiles |
+| [Security](SECURITY.md) | report a problem |
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE).
 
-## Acknowledgments
-
-- OpenZeppelin for smart contract security patterns
-- Next.js team for the amazing framework
-- Shadcn UI for the beautiful components
-- TipTap for the rich text editor 
+ActaMundi is built on [Next.js](https://nextjs.org), [libp2p](https://libp2p.io), [OrbitDB](https://orbitdb.org), [ethers](https://ethers.org), [OpenZeppelin](https://openzeppelin.com/contracts), [Hardhat](https://hardhat.org), [TipTap](https://tiptap.dev) and [DOMPurify](https://github.com/cure53/DOMPurify).
