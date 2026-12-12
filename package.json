@@ -94,7 +94,7 @@
                          "libp2p":  "^3.3.11",
                          "lucide-react":  "^0.483.0",
                          "mammoth":  "^1.13.0",
-                         "mongodb":  "^6.15.0",
+                         "mongodb":  "^7.10.0",
                          "multiformats":  "^14.0.5",
                          "next":  "^15.5.29",
                          "next-auth":  "^4.24.15",
